@@ -1,0 +1,36 @@
+
+syntax ="proto3";
+import "google/protobuf/timestamp.proto";
+package com.example;
+
+message DtoEmployee{
+  int32 id=1;
+  string name=2;
+  double salary=3;
+  repeated DtoDepartment departments=4;
+  map<string,string> addressMap=5;
+  bool isActive=6;
+  bytes profilePicture=7;
+  google.protobuf.Timestamp joinDate=8;
+}
+
+message  DtoDepartment{
+  int32 id=1;
+  string departmentName=2;
+}
+
+message DtoEmployeeList{
+  repeated DtoEmployee employees=1;
+}
+
+
+message Empty{
+}
+//Contract
+service EmployeeService{
+  rpc getEmployee(DtoEmployee) returns (DtoEmployee);
+
+  rpc addEmployee(DtoEmployee) returns (DtoEmployee);
+
+  rpc getAllTheEmployee(Empty) returns (DtoEmployeeList);
+}
