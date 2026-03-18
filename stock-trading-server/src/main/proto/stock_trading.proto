@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option java_package = "net.kite";
+option java_multiple_files=true;
+option java_outer_classname="StockTradingProto";
+
+message StockResponse{
+  string stock_symbol=1;  // FieldTag
+  double price =2;
+  string timestamp =3;
+}
+message StockRequest{
+  string stock_symbol=1;
+}
+service StockTradingService{
+
+  // This is doing for
+  // UNARY - RPC -> get Current Stock Price
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+
+  //
+
+}
