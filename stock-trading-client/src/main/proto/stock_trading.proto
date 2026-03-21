@@ -1,8 +1,10 @@
 syntax = "proto3";
+package net.kite;                          // ← add this line
 
 option java_package = "net.kite";
 option java_multiple_files=true;
 option java_outer_classname="StockTradingProto";
+
 message StockResponse{
   string stock_symbol=1;  // FieldTag
   double price =2;
@@ -17,6 +19,22 @@ service StockTradingService{
   // UNARY - RPC -> get Current Stock Price
   rpc getStockPrice(StockRequest) returns (StockResponse);
 
-  //
+  //server streaming
+  rpc subscribeToStockPrice(StockRequest) returns (stream StockResponse);
 
+  //Client Streaming
+  rpc bulkStockOrdering(stream StockOrder) returns (OrderSummary);
+
+}
+message StockOrder{
+  string order_id=1;
+  string order_symbol=2;
+  int32 quantity=3;
+  double price=4;
+  string order_type=5;
+}
+message OrderSummary{
+  int32 total_orders=1;
+  double total_amount=2;
+  int32 success_count=3;
 }

@@ -18,6 +18,8 @@ public class StockClientService {
         );
     }
 
+
+    //Unary call
     public StockResponse getStockPrice(String stockSymbol) {
         StockRequest request = StockRequest.newBuilder()
                 .setStockSymbol(stockSymbol)
